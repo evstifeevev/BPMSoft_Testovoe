@@ -1,0 +1,17 @@
+﻿{
+  "Descriptor": {
+    "UId": "522b5590-9c4c-a230-ecbe-3428db08f88c",
+    "Name": "EvstifeevevTestTask",
+    "BPMSoftVersion": "1.6.0",
+    "ModifiedOnUtc": "\/Date(1772901844000)\/",
+    "Maintainer": "Customer",
+    "Description": "Пакет с выполненным заданием от Евстифеева Е.В.",
+    "DependsOn": [
+      {
+        "UId": "3f299622-2079-4a62-ba18-6d32c1d0d6af",
+        "PackageVersion": "7.8.0",
+        "Name": "SalesEnterprise_Marketing_ServiceEnt"
+      }
+    ]
+  }
+}
