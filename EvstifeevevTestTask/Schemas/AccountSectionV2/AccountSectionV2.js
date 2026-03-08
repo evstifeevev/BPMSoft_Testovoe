@@ -1,4 +1,4 @@
-define('AccountSectionV2', ['AccountSectionV2Resources'], function (resources) {
+define('AccountSectionV2', ['AccountSectionV2Resources', 'ModalBox'], function (resources, ModalBox) {
 	return {
 		entitySchemaName: 'Account',
 		methods: {
@@ -22,7 +22,38 @@ define('AccountSectionV2', ['AccountSectionV2Resources'], function (resources) {
 			 * @param {*} currentRowId Id выбранной записи.
 			 */
 			showAccountContacts: function (currentRowId) {
-				alert('squewerwerwerwerwer');
+				if (typeof currentRowId !== 'string') {
+					throw Error(`Неверный формат идентификатора записи (id: ${currentRowId}).`);
+				}
+				this.loadModalPage(currentRowId);
+			},
+			/**
+			 * Метод инициализирующий загрузку модуля модального окна "Посмотреть контакты".
+			 * @param {*} currentRowId Id выбранной записи.
+			 */
+			loadModalPage: function(currentRowId) {
+				// Сохранение sandbox для дальнейшего использования в callback функции выгрузки модуля.
+				let sandbox = this.sandbox;
+				// Конфигурация отображения модального окна.
+				let config = {
+					widthPixels: 800,
+					heightPixels: 600
+				};
+				// Название схемы модуля модального окна.
+				const moduleName = "EvsAccountContactModalPage";
+				// Формирование идентификатора модального окна.
+				const moduleId = this.sandbox.id + "_" + moduleName;
+				// Указание в качестве контейнера для рендера модального окна модуля "ModalBox".
+				const renderTo = ModalBox.show(config, function() {
+					// Callback-функция выгрузки модуля.
+					sandbox.unloadModule(moduleId, renderTo);
+				});
+				// Загрузка модуля модального окна.
+				sandbox.loadModule(moduleName, {
+					id: moduleId,
+					renderTo: renderTo,
+					keepAlive: true
+				});
 			},
 		},
 		details: /**SCHEMA_DETAILS*/ {} /**SCHEMA_DETAILS*/,
