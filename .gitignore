@@ -24,3 +24,7 @@ UIv2
 Workplace
 
 Pkg.sln
+
+resource.*.xml
+!resource.en-US.xml
+!resource.ru-RU.xml
