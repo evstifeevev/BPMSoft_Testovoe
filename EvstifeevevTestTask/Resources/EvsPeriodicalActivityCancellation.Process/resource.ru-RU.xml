@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="ru-RU">
+	<Group Type="String">
+		<Items>
+			<Item Name="BaseElements.ConditionalSequenceFlow4.Caption" Value="Есть необработанные активности" />
+			<Item Name="BaseElements.DefaultSequenceFlow1.Caption" Value="Все активности обработаны" />
+			<Item Name="BaseElements.EvsCancelActivities.Caption" Value="Отменить активности" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Caption" Value="Читать активности" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.AggregationColumnName.Caption" Value="Имя колонки для агрегирующей функции" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.CanReadUncommitedData.Caption" Value="Выполнять &quot;грязное чтение&quot;" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.CanReadUncommitedData.DisplayValue" Value="true" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ConsiderTimeInFilter.Caption" Value="Учитывать время в фильтре" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ConsiderTimeInFilter.DisplayValue" Value="true" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.DataSourceFilters.Caption" Value="Источник данных фильтров" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.EntityColumnMetaPathes.Caption" Value="Перечень колонок для чтения" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.EntityColumnMetaPathes.DisplayValue" Value="ae0e45ca-c495-4fe7-a39d-3ab7278e1617" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.FunctionType.Caption" Value="Тип агрегирующей функции" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.FunctionType.DisplayValue" Value="0" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.IgnoreDisplayValues.Caption" Value="Не читать отображаемые значения колонок Справочников" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.NumberOfRecords.Caption" Value="Количество записей для чтения" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.NumberOfRecords.DisplayValue" Value="2" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.OrderInfo.Caption" Value="Порядок сортировки колонок" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ReadSomeTopRecords.Caption" Value="Читать первые" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ReadSomeTopRecords.DisplayValue" Value="true" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultCompositeObjectList.Caption" Value="Коллекция записей" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultCompositeObjectList.Id.Caption" Value="Id" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultCount.Caption" Value="Количество записей" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultDateTimeFunction.Caption" Value="Результат функции" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultEntity.Caption" Value="Первый элемент результирующей коллекции" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultEntityCollection.Caption" Value="Результирующая коллекция" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultFloatFunction.Caption" Value="Результат функции" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultIntegerFunction.Caption" Value="Результат функции" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultRowsCount.Caption" Value="Количество прочитанных записей" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultType.Caption" Value="Тип результата" />
+			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultType.DisplayValue" Value="2" />
+			<Item Name="BaseElements.EvsSetActivitiesCount.Caption" Value="Записать количество активностей" />
+			<Item Name="BaseElements.EvsStartTimerEventDaily.Caption" Value="Раз в день в полночь по МСК" />
+			<Item Name="Caption" Value="Периодическая отмена активностей" />
+			<Item Name="LaneSets.LaneSet1.Caption" Value="LaneSet 1" />
+			<Item Name="LaneSets.LaneSet1.Lanes.Lane1.Caption" Value="Lane 1" />
+			<Item Name="NotificationCaption.Caption" Value="Заголовок экземпляра процесса" />
+			<Item Name="NotificationCaption.DisplayValue" Value="[#Название процесса#]" />
+			<Item Name="Parameters.EvsActivities.Caption" Value="Активности" />
+			<Item Name="Parameters.EvsActivitiesCount.Caption" Value="Количество записей" />
+			<Item Name="Parameters.EvsActivitiesCount.DisplayValue" Value="0" />
+			<Item Name="Parameters.EvsActivityStatusCancelled.Caption" Value="Состояние активности &quot;Отменена&quot;" />
+			<Item Name="Parameters.EvsActivityStatusCancelled.DisplayValue" Value="[#Справочник.Состояние активности.Отменена.201cfba8-58e6-df11-971b-001d60e938c6#]" />
+		</Items>
+	</Group>
+</Resources>
