@@ -33,15 +33,15 @@
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultRowsCount.Caption" Value="Количество прочитанных записей" />
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultType.Caption" Value="Тип результата" />
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultType.DisplayValue" Value="2" />
-			<Item Name="BaseElements.EvsSetActivitiesCount.Caption" Value="Записать количество активностей" />
+			<Item Name="BaseElements.EvsSetActivitiesCount.Caption" Value="Определить количество активностей" />
 			<Item Name="BaseElements.EvsStartTimerEventDaily.Caption" Value="Раз в день в полночь по МСК" />
 			<Item Name="Caption" Value="Периодическая отмена активностей" />
+			<Item Name="Description" Value="Периодически отменяет устаревшие не начатые активности." />
 			<Item Name="LaneSets.LaneSet1.Caption" Value="LaneSet 1" />
 			<Item Name="LaneSets.LaneSet1.Lanes.Lane1.Caption" Value="Lane 1" />
 			<Item Name="NotificationCaption.Caption" Value="Заголовок экземпляра процесса" />
 			<Item Name="NotificationCaption.DisplayValue" Value="[#Название процесса#]" />
-			<Item Name="Parameters.EvsActivities.Caption" Value="Активности" />
-			<Item Name="Parameters.EvsActivitiesCount.Caption" Value="Количество записей" />
+			<Item Name="Parameters.EvsActivitiesCount.Caption" Value="Количество активностей" />
 			<Item Name="Parameters.EvsActivitiesCount.DisplayValue" Value="0" />
 			<Item Name="Parameters.EvsActivityStatusCancelled.Caption" Value="Состояние активности &quot;Отменена&quot;" />
 			<Item Name="Parameters.EvsActivityStatusCancelled.DisplayValue" Value="[#Справочник.Состояние активности.Отменена.201cfba8-58e6-df11-971b-001d60e938c6#]" />

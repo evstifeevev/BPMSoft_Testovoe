@@ -2,6 +2,7 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
+			<Item Name="BaseElements.ConditionalSequenceFlow4.Caption" Value="Есть необработанные активности" />
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.AggregationColumnName.Caption" Value="Name of aggregate function column" />
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.CanReadUncommitedData.Caption" Value="Read uncommitted data" />
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ConsiderTimeInFilter.Caption" Value="Consider time in the filter" />
@@ -22,6 +23,11 @@
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultIntegerFunction.Caption" Value="Function result" />
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultRowsCount.Caption" Value="Number of records read" />
 			<Item Name="BaseElements.EvsReadActivitiesData.Parameters.ResultType.Caption" Value="Type of result" />
+			<Item Name="Caption" Value="Периодическая отмена активностей" />
+			<Item Name="Description" Value="Периодически отменяет устаревшие не начатые активности." />
+			<Item Name="Parameters.EvsActivitiesCount.Caption" Value="Количество активностей" />
+			<Item Name="Parameters.EvsActivityStatusCancelled.Caption" Value="Состояние активности &quot;Отменена&quot;" />
+			<Item Name="Parameters.EvsActivityStatusCancelled.DisplayValue" Value="[#Lookup.Activity status.Cancelled.201cfba8-58e6-df11-971b-001d60e938c6#]" />
 		</Items>
 	</Group>
 </Resources>

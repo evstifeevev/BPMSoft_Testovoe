@@ -30,17 +30,6 @@
       "FJ1": [
         {
           "BL1": "BPMSoft.Core.Process.ProcessSchemaParameter",
-          "UId": "ad1d2962-266b-40d6-8665-bb1c5f44e260",
-          "A2": "EvsActivities",
-          "A3": "d1088220-d173-439d-b618-fd1c3c3f602d",
-          "A4": "d1088220-d173-439d-b618-fd1c3c3f602d",
-          "L1": "51fb23ba-3eb2-11e2-b7d5-b0c76188709b",
-          "L8": {
-            "GS5": "d1088220-d173-439d-b618-fd1c3c3f602d"
-          }
-        },
-        {
-          "BL1": "BPMSoft.Core.Process.ProcessSchemaParameter",
           "UId": "c1a399a9-d626-4135-9470-f4524bb9c7f7",
           "A2": "EvsActivityStatusCancelled",
           "A3": "d1088220-d173-439d-b618-fd1c3c3f602d",
@@ -131,7 +120,7 @@
           "GT4": "cb455b6f-78ff-4b1e-b241-c2bbc0b37e9f",
           "GT1": {
             "GS1": 1,
-            "GS2": "2",
+            "GS2": "1000",
             "GS5": "d1088220-d173-439d-b618-fd1c3c3f602d"
           }
         },
@@ -509,7 +498,7 @@
               "L1": "6b6b74e2-820d-490e-a017-2b73d4ccf2b0",
               "L8": {
                 "GS1": 1,
-                "GS2": "2",
+                "GS2": "1000",
                 "GS5": "d1088220-d173-439d-b618-fd1c3c3f602d"
               }
             },
@@ -742,7 +731,7 @@
           "BO3": true,
           "BP2": [],
           "CL2": "FFFFFFFF",
-          "CH1": "\r\n        try{\r\n        \t\r\n// Получаем коллекцию активностей.\r\n_log.Info($\"Получаем entities\");\r\nvar activities = Get<CompositeObjectList<CompositeObject>>(\"EvsReadActivitiesData.ResultCompositeObjectList\");\r\n_log.Info($\"Получаем user connection\");\r\nvar userConnection = Get<UserConnection>(\"UserConnection\");\r\n\r\n// Статус активности \"Отменена\".\r\n_log.Info($\"Получаем статсус cancelled\");\r\nvar canceledStatusId = Get<Guid>(\"EvsActivityStatusCancelled\");\r\n\r\n// Отменяем активности по одной с учетом событийного слоя.\r\nforeach (var activity in activities) {\r\n_log.Info($\"Получаем id\");\r\n\tif (!activity.TryGetValue<Guid>(\"Id\", out Guid id))\r\n{\r\n\tthrow new InvalidOperationException(\"Не найден идентификатор у активности.\");\r\n}\r\n_log.Info($\"id: {id}\"); \r\n\r\n_log.Info($\"Создаем схему\");\r\n    var schema = userConnection.EntitySchemaManager.GetInstanceByName(\"Activity\");\r\n_log.Info($\"Создаем сущность\");\r\n    var entity = schema.CreateEntity(userConnection);\r\n_log.Info($\"Убираем учет прав доступа\");\r\n    entity.UseAdminRights = false;\r\n    \r\n    if (entity.FetchFromDB(id)) {\r\n_log.Info($\"Меняем статус\");\r\n        entity.SetColumnValue(\"StatusId\", canceledStatusId);\r\n        \r\n_log.Info($\"Сохраняем\");\r\n        //try{\r\n        \tentity.Save();\r\n\t\t/*}\r\n\t\tcatch(Exception ex){\r\n\t\t\t_log.Error($\"Ошибка при отмене активности (id: {id}). {ex}\");\r\n\t\t\tthrow;\r\n\t\t}*/\r\n    }\r\n}\r\n\r\nreturn true;\r\n\r\n        }\r\n\t\tcatch(Exception ex){\r\n\t\t\t_log.Error($\"Ошибка при отмене активностей. {ex}\");\r\n\t\t\treturn false;\r\n\t\t}",
+          "CH1": "try\r\n{\r\n\t// Получаем коллекцию активностей.\r\n\tvar activities = Get<CompositeObjectList<CompositeObject>>(\"EvsReadActivitiesData.ResultCompositeObjectList\");\r\n\tvar userConnection = Get<UserConnection>(\"UserConnection\");\r\n\t\r\n\t// Состояние активности \"Отменена\".\r\n\tvar canceledStatusId = Get<Guid>(\"EvsActivityStatusCancelled\");\r\n\tvar schema = userConnection.EntitySchemaManager.GetInstanceByName(\"Activity\");\r\n\t\r\n\t// Отменяем активности по одной с учетом событийного слоя.\r\n\tforeach (var activity in activities) {\r\n\t\tif (!activity.TryGetValue<Guid>(\"Id\", out Guid id))\r\n\t\t{\r\n\t\t\tthrow new InvalidOperationException(\"Не найден идентификатор у активности.\");\r\n\t\t}\r\n\t\t\r\n\t    var entity = schema.CreateEntity(userConnection);\r\n\t    entity.UseAdminRights = false;\r\n\t    \r\n\t    if (entity.FetchFromDB(id)) {\r\n\t        entity.SetColumnValue(\"StatusId\", canceledStatusId);\r\n\t        \r\n\t        try\r\n\t        {\r\n\t        \tentity.Save();\r\n\t\t\t}\r\n\t\t\tcatch (Exception ex){\r\n\t\t\t\t_log.Error($\"Ошибка при отмене активности (id: {id}).\");\r\n\t\t\t\tthrow;\r\n\t\t\t}\r\n\t    }\r\n\t}\r\n\t\r\n\treturn true;\r\n\r\n}\r\ncatch (Exception ex)\r\n{\r\n\t_log.Error($\"Ошибка при отмене активностей.\");\r\n\tthrow;\r\n}",
           "CH2": true
         },
         {
@@ -760,7 +749,7 @@
           "BO3": true,
           "BP2": [],
           "CL2": "FFFFFFFF",
-          "CH1": "try{\n\tvar activitiesCount = Get<int>(\"EvsReadActivitiesData.ResultRowsCount\");\n\tSet(\"EvsActivitiesCount\", activitiesCount);\n\t\n/*\tvar activities = Get<EntityCollection>(\"EvsReadActivitiesData.ResultEntityCollection\");\n\tSet(\"EvsActivities\", activities);*/\n}\ncatch(Exception ex){\n\t_log.Error($\"Ошибка при чтении количества активностей. {ex}\");\n\tthrow;\n}\nreturn true;",
+          "CH1": "var activitiesCount = Get<int>(\"EvsReadActivitiesData.ResultRowsCount\");\nSet(\"EvsActivitiesCount\", activitiesCount);\n\nreturn true;",
           "CH2": true
         },
         {
