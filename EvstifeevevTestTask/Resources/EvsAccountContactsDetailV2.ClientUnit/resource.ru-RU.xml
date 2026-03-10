@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="ru-RU">
+	<Group Type="String">
+		<Items>
+			<Item Name="Caption" Value="Схема детали: &quot;Контакты для модального окна&quot;" />
+			<Item Name="LocalizableStrings.Caption.Value" Value="Контакты для модального окна" />
+		</Items>
+	</Group>
+</Resources>

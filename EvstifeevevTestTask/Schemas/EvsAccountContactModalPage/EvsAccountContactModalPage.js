@@ -2,21 +2,108 @@
 и модулем "EvsAccountContactModalPageCss", содержащим классы стилей. */
 define("EvsAccountContactModalPage", ["ModalBox"], function(ModalBox) {
 	return {
-		methods: {
-			/** Метод инициализации модуля. */
-			init: function (callback, scope) {
-				this.callParent( arguments );
+		details: {
+			AccountContactsDetail: {
+				schemaName: "EvsAccountContactsDetailV2",
+				filter: {
+					masterColumn: "AccountId",
+					detailColumn: "Account"
+				}
 			},
+    /*"EvsAccountContactsDetailV2": {
+        "schemaName": "EvsAccountContactsDetailV2",
+                    "entitySchemaName": "Contact",
+                    "caption": "Связанные контакты", // Заголовок детали
+        "filter": {
+            "masterColumn": "AccountId",
+            "detailColumn": "Account"
+        },
+                    "dependencies": [
+                        {
+                            "columns": ["AccountId"], // Следим за изменением AccountId на странице
+                            "methodName": "onMasterEntityChanged" // Метод, который обновит деталь
+                        }
+                    ],
+    }*/
+},
+        attributes: {
+            /**
+             * Идентификатор контрагента, переданный при открытии.
+             */
+            AccountId: {
+                dataValueType: BPMSoft.DataValueType.GUID,
+                value: null
+            },
+            /**
+             * Коллекция контактов для отображения в гриде.
+             */
+            ContactsCollection: {
+                dataValueType: BPMSoft.DataValueType.COLLECTION,
+                value: null
+            }
+        },
+		methods: {
+            /**
+             * Инициализация страницы.
+             * @override
+             */
+            init: function(callback, scope) {
+                const params = scope.parameters || {};
+                if (params.accountId) {
+                    this.set("AccountId", params.accountId);
+                }
+                //this.callParent(arguments);
+    			Ext.callback(callback, scope);
+                //this.loadContacts(callback, scope);
+            },
+			onMasterEntityChanged: function() {
+				
+			},
+
+            /**
+             * Загрузка связанных контактов через ESQ.
+             */
+            loadContacts: function(callback, scope) {
+                const accountId = this.get("AccountId");
+                if (!accountId) {
+                    this.set("ContactsCollection", Ext.create("BPMSoft.BaseViewModelCollection"));
+                    Ext.callback(callback, scope);
+                    return;
+                }
+
+                const esq = Ext.create("BPMSoft.EntitySchemaQuery", {
+                    rootSchemaName: "Contact"
+                });
+                esq.addColumn("Id", "Id");
+                esq.addColumn("Name", "Name");
+                esq.addColumn("Gender", "Gender"); 
+
+                const filter = BPMSoft.createColumnFilterWithParameter(
+                    BPMSoft.ComparisonType.EQUAL,
+                    "Account",
+                    accountId
+                );
+                esq.filters.add("AccountFilter", filter);
+
+                esq.getEntityCollection(function(result) {
+                    if (result.success) {
+                        var collection = Ext.create("BPMSoft.BaseViewModelCollection");
+                        BPMSoft.each(result.collection, function(item) {
+                            var model = Ext.create("BPMSoft.BaseViewModel", {
+                                values: item.values
+                            });
+                            collection.add(item.values.Id, model);
+                        });
+                        this.set("ContactsCollection", collection);
+                    } else {
+                        this.showInformationDialog(result.errorInfo.message);
+                    }
+                    Ext.callback(callback, scope);
+                }, this);
+            },
 			/** Метод-обработчик нажатия на кнопку "Закрыть". */
 			onCloseButtonClick: function() {
 				ModalBox.close();
-			},
-			/** Метод-обработчик нажатия на кнопку "Показать текущую дату". */
-			onShowDateButtonClick: function() {
-				// Получение текущей даты.
-				const date = this.Ext.Date.format(new Date(), "d-m-Y");
-				// Вывод информационного модального окна.
-				this.showInformationDialog("Текущая дата: " + date);
 			}
 		},
 		diff: [
@@ -78,6 +165,73 @@ define("EvsAccountContactModalPage", ["ModalBox"], function(ModalBox) {
 					"wrapClass": ["modal-box-page-content-container"],
 					"items": []
 				}
+			},
+					/*{
+						"operation": "insert",
+						"parentName": "CardContentContainer",
+						"propertyName": "items",
+						"name": "AccountContacts",
+						"values": {
+							"itemType": BPMSoft.ViewItemType.DETAIL
+						}
+					},*/
+            // ----- ДЕТАЛЬ СО СВЯЗАННЫМИ КОНТАКТАМИ -----
+            {
+                "operation": "insert",
+                "parentName": "CardContentContainer", // Вставляем в контейнер контента
+                "propertyName": "items",
+                "name": "EvsAccountContactsDetailV2", // Уникальное имя для нашей детали
+                "values": {
+                    "itemType": BPMSoft.ViewItemType.DETAIL, // Важно! Указываем тип ДЕТАЛЬ
+                },
+				"index": 0
+            },
+            // ----- Грид со связанными контактами -----
+           /* {
+                "operation": "insert",
+                "parentName": "CardContentContainer",
+                "propertyName": "items",
+                "name": "ContactsGrid",
+                "values": {
+                    "itemType": BPMSoft.ViewItemType.GRID,
+                    //"caption": "Связанные контакты",
+                    "collection": "ContactsCollection",
+                    "primaryColumnName": "Id",
+                    "columns": [
+                        {
+                            "name": "Name",
+                            "caption": "Название",
+                            "dataValueType": BPMSoft.DataValueType.TEXT,
+                            "width": 250
+                        },
+                        {
+                            "name": "Gender",
+                            "caption": "Пол",
+                            "dataValueType": BPMSoft.DataValueType.LOOKUP,
+                            "width": 100,
+                            "renderer": function(value) {
+                                return value && value.displayValue || '';
+                            }
+                        },
+                        {
+                            "name": "JobTitle",
+                            "caption": "Должность",
+                            "dataValueType": BPMSoft.DataValueType.TEXT,
+                            "width": 200
+                        }
+                    ]
+                }
+            },*/
+			// Кнопка для вызова информационного окна с датой.
+			{
+                "operation": "insert",
+                "parentName": "CardContentContainer", // Вставляем в контейнер контента
+                "propertyName": "items",
+                "name": "EvsAccountContactsDetailV2", // Уникальное имя для нашей детали
+                "values": {
+                    "itemType": BPMSoft.ViewItemType.DETAIL, // Важно! Указываем тип ДЕТАЛЬ
+                },
+				"index": 0
 			},
 			// Кнопка закрытия модального окна.
 			{

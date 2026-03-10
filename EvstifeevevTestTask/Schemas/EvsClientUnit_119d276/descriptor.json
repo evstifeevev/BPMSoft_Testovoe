@@ -1,0 +1,13 @@
+﻿{
+  "Descriptor": {
+    "UId": "762b421a-c88e-4784-b293-81da0248f8c6",
+    "Name": "EvsClientUnit_119d276",
+    "ModifiedOnUtc": "\/Date(1773092191000)\/",
+    "Parent": {
+      "UId": "21620f25-166f-42f1-8b4d-224a959040a3",
+      "Name": "BasePageProcessTemplate"
+    },
+    "ManagerName": "ClientUnitSchemaManager",
+    "Caption": "Страница 1"
+  }
+}

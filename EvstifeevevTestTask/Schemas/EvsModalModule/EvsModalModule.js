@@ -1,9 +1,9 @@
-// Модуль модального окна, содержащий переопределенные свойства и методы для корректной работы модального окна.
+ // Модуль модального окна, содержащий переопределенные свойства и методы для корректной работы модального окна.
 define("EvsModalModule", ["ModalBox", "BaseSchemaModuleV2"],
 	function(ModalBox) {
 		Ext.define("BPMSoft.configuration.EvsModalModule", {
 			extend: "BPMSoft.BaseSchemaModule",
-			alternateClassName: "BPMSoft.UsrModalModule",
+			alternateClassName: "BPMSoft.EvsModalModule",
 			/**
 				* @inheritDoc BPMSoft.BaseSchemaModule#generateViewContainerId
 				* @overridden
@@ -14,7 +14,7 @@ define("EvsModalModule", ["ModalBox", "BaseSchemaModuleV2"],
 				* @overridden
 			*/
 			initSchemaName: function() {
-				this.schemaName = "EvsModalPage";
+				this.schemaName = "EvsClientUnit_119d276";
 			},
 			/**
 				* @inheritDoc BPMSoft.BaseSchemaModule#initHistoryState
@@ -22,5 +22,5 @@ define("EvsModalModule", ["ModalBox", "BaseSchemaModuleV2"],
 			*/
 			initHistoryState: BPMSoft.emptyFn,
 		});
-		return BPMSoft.UsrModalModule;
+		return BPMSoft.EvsModalModule;
 	});

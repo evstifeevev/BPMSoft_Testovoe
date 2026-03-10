@@ -1,8 +1,8 @@
 ﻿{
   "Descriptor": {
-    "UId": "743b31e6-437a-4bcf-a341-50fff25aff87",
+    "UId": "c43dec10-187e-4986-a888-476cf6a53637",
     "Name": "EvsModalModule",
-    "ModifiedOnUtc": "\/Date(1772990273000)\/",
+    "ModifiedOnUtc": "\/Date(1773092364000)\/",
     "ManagerName": "ClientUnitSchemaManager",
     "Caption": "Модуль модального окна"
   }

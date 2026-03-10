@@ -10,6 +10,7 @@
 			<Item Name="LocalizableStrings.SetPriceListActionCaption.Value" Value="Set up price list" />
 			<Item Name="LocalizableStrings.SubscribeCaption.Value" Value="Follow the feed" />
 			<Item Name="LocalizableStrings.UnsubscribeCaption.Value" Value="Unfollow the feed" />
+			<Item Name="LocalizableStrings.UsrOpenModalButtonCaption.Value" Value="Открыть модальное окно" />
 		</Items>
 	</Group>
 </Resources>

@@ -1,0 +1,13 @@
+﻿{
+  "Descriptor": {
+    "UId": "1304e3c8-ae8b-48b5-9557-30e630175235",
+    "Name": "EvsAccountContactsDetailV2Another",
+    "ModifiedOnUtc": "\/Date(1773072004000)\/",
+    "Parent": {
+      "UId": "5b4db5fb-8c63-4429-acaf-815e00b859b8",
+      "Name": "AccountContactsDetailV2"
+    },
+    "ManagerName": "ClientUnitSchemaManager",
+    "Caption": "EvsAccountContactsDetailV2Another"
+  }
+}

@@ -1,0 +1,46 @@
+﻿{
+  "MetaData": {
+    "Schema": {
+      "ManagerName": "ClientUnitSchemaManager",
+      "UId": "35e05427-a9ec-4f70-a0b7-6c30878c7adb",
+      "A2": "EvsModalPage",
+      "A5": "ab0bb9ff-5f4d-4b03-b9f7-c6a92c3bef3a",
+      "B1": [],
+      "B2": [
+        {
+          "UId": "1c14db76-fcdf-1664-f1c3-54aef48aae19",
+          "A2": "UsrCloseButtonCaption",
+          "A3": "35e05427-a9ec-4f70-a0b7-6c30878c7adb",
+          "A4": "35e05427-a9ec-4f70-a0b7-6c30878c7adb",
+          "A5": "ab0bb9ff-5f4d-4b03-b9f7-c6a92c3bef3a"
+        },
+        {
+          "UId": "6ca7f103-b169-9455-2247-df161b6c6eac",
+          "A2": "UsrShowDateButtonCaption",
+          "A3": "35e05427-a9ec-4f70-a0b7-6c30878c7adb",
+          "A4": "35e05427-a9ec-4f70-a0b7-6c30878c7adb",
+          "A5": "ab0bb9ff-5f4d-4b03-b9f7-c6a92c3bef3a"
+        },
+        {
+          "UId": "6e928258-5f9a-3ebc-e5fe-694d563e4f92",
+          "A2": "UsrHeaderCaption",
+          "A3": "35e05427-a9ec-4f70-a0b7-6c30878c7adb",
+          "A4": "35e05427-a9ec-4f70-a0b7-6c30878c7adb",
+          "A5": "ab0bb9ff-5f4d-4b03-b9f7-c6a92c3bef3a"
+        }
+      ],
+      "B3": [],
+      "B6": "522b5590-9c4c-a230-ecbe-3428db08f88c",
+      "B8": "1.6.0.190",
+      "HD1": "50e3acc0-26fc-4237-a095-849a1d534bd3",
+      "HD4": 2,
+      "HD6": "define('{0}Structure', ['{0}Resources'], function(resources) {{return {{schemaUId:'{2}',schemaName:'{3}',parentSchemaUId:'{4}',extendParent:{5},type:BPMSoft.SchemaType.EDIT_VIEW_MODEL_SCHEMA,entitySchema:'',name:'',extend:'BPMSoft.model.BaseViewModel',schema:{{leftPanel:[],rightPanel:[],actions:[],analytics:[]}},methods:{{}},controlsConfig:{{}},customBindings:{{}},bindings:{{}},schemaDifferences:function(){{\n{1}\n}}}};}});",
+      "HD5": [],
+      "HD7": [],
+      "HD8": [],
+      "HD11": [],
+      "HD20": [],
+      "HD21": []
+    }
+  }
+}

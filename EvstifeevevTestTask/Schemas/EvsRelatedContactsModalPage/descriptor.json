@@ -1,0 +1,13 @@
+﻿{
+  "Descriptor": {
+    "UId": "cecaee35-357d-4bf8-8d94-7fde9cf58793",
+    "Name": "EvsRelatedContactsModalPage",
+    "ModifiedOnUtc": "\/Date(1773006742000)\/",
+    "Parent": {
+      "UId": "b1ea6d50-78a5-443f-9d3c-2ba645946897",
+      "Name": "BaseModalBoxPage"
+    },
+    "ManagerName": "ClientUnitSchemaManager",
+    "Caption": "ClientUnit_177bacc"
+  }
+}
