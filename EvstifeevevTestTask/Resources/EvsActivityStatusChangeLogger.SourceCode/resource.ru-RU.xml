@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="ru-RU">
+	<Group Type="String">
+		<Items>
+			<Item Name="Caption" Value="Логгер активности" />
+			<Item Name="Description" Value="Логирует активность при переходе по статусам" />
+		</Items>
+	</Group>
+</Resources>
