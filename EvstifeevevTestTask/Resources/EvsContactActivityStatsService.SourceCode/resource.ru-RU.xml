@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Resources Culture="ru-RU">
+	<Group Type="String">
+		<Items>
+			<Item Name="Caption" Value="Сервис сбора статистики для активностей" />
+			<Item Name="Description" Value="Возвращает количество активностей у определенного контакта, у которых он является автором." />
+		</Items>
+	</Group>
+</Resources>
