@@ -1,6 +1,7 @@
 namespace BPMSoft.Configuration
 {
     using System;
+    using System.Threading;
     using BPMSoft.Core;
     using BPMSoft.Core.Entities;
     using BPMSoft.Core.Entities.Events;
@@ -17,6 +18,9 @@ namespace BPMSoft.Configuration
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger("EvsActivityStatusChangeLogger");
 
+        /// <summary>
+        /// Старое значение статуса активности.
+        /// </summary>
         private static Guid _oldStatusId = Guid.Empty;
 
         /// <summary>
@@ -42,25 +46,7 @@ namespace BPMSoft.Configuration
             var entity = (Entity)sender;
 
             var userConnection = entity.UserConnection;
-
-            // Проверка рекурсии, если создание записи в ленту триггерит
-            // повторное изменение активности.
-            const string sessionKey = "EvsActivityStatusChangeLogger_InProgress";
-            if (userConnection.SessionData[sessionKey] != null)
-            {
-                return;
-            }
-
-            userConnection.SessionData[sessionKey] = true;
-
-            try
-            {
-                ProcessStatusChange(entity, userConnection);
-            }
-            finally
-            {
-                userConnection.SessionData.Remove(sessionKey);
-            }
+            ProcessStatusChange(entity, userConnection);
         }
 
         /// <summary>
@@ -92,8 +78,16 @@ namespace BPMSoft.Configuration
                 );
             }
 
-            var userName = userConnection.CurrentUser.Name;
-            var message = $"<div>{userName} изменил статус активности на '{newStatusName}'.</div>";
+            var userName = userConnection.CurrentUser.ContactName ?? string.Empty;
+            if (string.IsNullOrEmpty(userName))
+            {
+                _log.Warn(
+                    $"Активность изменил безымянный пользователь (id: {userConnection.CurrentUser.Id})."
+                );
+				userName = "Безымянный пользователь";
+            }
+
+            var message = $"<div>{userName} изменил(а) статус активности на '{newStatusName}'.</div>";
 
             CreateSocialMessageEntry(userConnection, entity.PrimaryColumnValue, message);
         }

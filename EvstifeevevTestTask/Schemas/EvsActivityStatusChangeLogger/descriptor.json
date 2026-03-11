@@ -2,7 +2,7 @@
   "Descriptor": {
     "UId": "44dfc5e4-48b9-4050-8888-099cf4aa9667",
     "Name": "EvsActivityStatusChangeLogger",
-    "ModifiedOnUtc": "\/Date(1773181333000)\/",
+    "ModifiedOnUtc": "\/Date(1773253919000)\/",
     "ManagerName": "SourceCodeSchemaManager",
     "Caption": "Логгер активности"
   }
