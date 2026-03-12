@@ -2,7 +2,8 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Логгер активности" />
+			<Item Name="Caption" Value="Activity status logger" />
+			<Item Name="Description" Value="Logs activity status on change" />
 		</Items>
 	</Group>
 </Resources>

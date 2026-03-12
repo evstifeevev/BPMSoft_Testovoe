@@ -2,7 +2,8 @@
 <Resources Culture="ru-RU">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Схема детали: &quot;Контакты для модального окна&quot;" />
+			<Item Name="Caption" Value="Схема детали: &quot;Контакты контрагента&quot;" />
+			<Item Name="Description" Value="Замещенная схема детали контактов контрагента для отображения в модальном окне" />
 			<Item Name="LocalizableStrings.Caption.Value" Value="Контакты для модального окна" />
 			<Item Name="LocalizableStrings.EvsGenderFilterCaption.Value" Value="Пол" />
 		</Items>

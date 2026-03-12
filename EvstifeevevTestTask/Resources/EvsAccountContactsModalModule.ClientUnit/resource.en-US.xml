@@ -2,7 +2,8 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Модуль модального окна" />
+			<Item Name="Caption" Value="Modal window module" />
+			<Item Name="Description" Value="Allows to render specific schema in modal box" />
 		</Items>
 	</Group>
 </Resources>
