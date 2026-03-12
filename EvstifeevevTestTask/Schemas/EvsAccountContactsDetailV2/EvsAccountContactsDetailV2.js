@@ -1,20 +1,42 @@
-define("EvsAccountContactsDetailV2", ["BaseGridDetailV2", "css!EvsAccountContactsDetailCss"], function() {
-	return {
-		entitySchemaName: "Contact",
-		details: /**SCHEMA_DETAILS*/{}/**SCHEMA_DETAILS*/,
-		diff: /**SCHEMA_DIFF*/[]/**SCHEMA_DIFF*/,
-		methods: {
-            // Пример: скрываем кнопку "Добавить" только в этой детали
-            getAddRecordButtonVisible: function() {
-                return false; 
+define("EvsAccountContactsDetailV2", [
+    "EvsConfigurationConstants",
+    "BaseGridDetailV2",
+    "css!EvsAccountContactsDetailCss",
+], function (consts) {
+    return {
+        entitySchemaName: "Contact",
+        details: /**SCHEMA_DETAILS*/ {} /**SCHEMA_DETAILS*/,
+        diff: /**SCHEMA_DIFF*/ [] /**SCHEMA_DIFF*/,
+        methods: {
+            prepareResponseCollectionItem: function (item) {
+                this.callParent(arguments);
+                this.decorateItem(item);
             },
-            // Пример: добавляем специфический фильтр (например, только активные)
-            getFilters: function() {
-                var filters = this.callParent(arguments);
-               /* filters.add("ActiveFilter", this.Terrasoft.createColumnFilterWithParameter(
-                    this.Terrasoft.ComparisonType.EQUAL, "Active", true));*/
-                return filters;
-            }
-		}
-	};
+
+            decorateItem: function (item) {
+                const gender = item.getLookupValue("Gender");
+                if (Ext.isEmpty(gender)) {
+                    item.customStyle = null;
+                    return;
+                }
+
+                switch (gender) {
+                    case consts.Gender.MALE:
+                        item.customStyle = {
+							color: "white",
+                            background: "blue",
+                        };
+                        break;
+                    case consts.Gender.FEMALE:
+                        item.customStyle = {
+							color: "white",
+                            background: "red",
+                        };
+                        break;
+                    default:
+                        item.customStyle = null;
+                }
+            },
+        },
+    };
 });

@@ -1,10 +1,9 @@
 define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
     return {
-        // Не привязываем к конкретному объекту
         entitySchemaName: "",
         attributes: {
             /**
-             * Идентификатор контрагента, который придет из модуля.
+             * Идентификатор контрагента.
              */
             AccountId: {
                 dataValueType: BPMSoft.DataValueType.GUID,
@@ -12,31 +11,24 @@ define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
             },
         },
         details: {
+            /**
+             * Деталь контактов контрагента.
+             */
             EvsAccountContactsDetailV2: {
-                schemaName: "EvsAccountContactsDetailV2", // Стандартная деталь
-                // "schemaName": "EvsAccountContactsDetailV2",       // Стандартная деталь
+                schemaName: "EvsAccountContactsDetailV2",
                 entitySchemaName: "Contact",
                 caption: "Контакты контрагента",
-                // Настройка связи с мастер-записью
                 filter: {
-                    masterColumn: "AccountId", // Поле на этой странице
-                    detailColumn: "Account", // Поле в объекте Contact
-                }
-                /*dependencies: [
-                    {
-                        columns: ["AccountId"],
-                        methodName: "onMasterEntityChanged",
-                    },
-                ],*/
-                /*"schemaName": "EvsAccountContactsDetailV2",
-				"entitySchemaName": "Contact",
-				"filter": {
-					"masterColumn": "EvsAccount"
-					"detailColumn": "Account",
-				}*/
+                    masterColumn: "AccountId",
+                    detailColumn: "Account",
+                },
             },
         },
         methods: {
+            /**
+             * @inheritdoc BPMSoft.BasePageV2#init
+             * @override
+             */
             init: function (callback, scope) {
                 // Получаем параметры, переданные из модуля-загрузчика
                 const params = scope.parameters;
@@ -52,68 +44,53 @@ define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
             },
 
             /**
-             * Generates default values.
-             * @protected
-             * @return {Object[]} List of default values.
+             * Убирает значения по умолчанию, чтобы деталь подгружалась
+             * без ошибок в модальном окне.
+             * @inheritdoc BPMSoft.BasePageV2#getDefaultValues
+             * @override
              */
-            getDefaultValues: function () {
-                /*var cardInfo = this.sandbox.publish("getCardInfo", null, [this.sandbox.id]);
-				var historyState = this.sandbox.publish("GetHistoryState");
-				var state = historyState && historyState.state;
-				cardInfo = cardInfo || state || {};
-				var defaultValues = this.processDefaultValues(cardInfo.valuePairs);
-				if (cardInfo.typeColumnName && cardInfo.typeUId) {
-					defaultValues.push({
-						name: cardInfo.typeColumnName,
-						value: cardInfo.typeUId
-					});
-				}
-				this.set("DefaultValues", this.BPMSoft.deepClone(defaultValues));
-				return defaultValues;*/
-                return [];
+            getDefaultValues: BPMSoft.emptyFn,
+            /** Метод-обработчик нажатия на кнопку "Закрыть". */
+            onCloseButtonClick: function () {
+                ModalBox.close();
             },
-			/** Метод-обработчик нажатия на кнопку "Закрыть". */
-			onCloseButtonClick: function() {
-				ModalBox.close();
-			},
         },
         diff: [
-			// Контейнер заголовка.
-			{
-				"operation": "insert",
-				"name": "HeaderContainer",
-				"index": 0,
-				"values": {
-					"itemType": BPMSoft.ViewItemType.CONTAINER,
-					"wrapClass": ["header", "modal-box-page-header-container"],
-					"items": []
-				}
-			},
-			// Контейнер лейбла заголовка.
-			{
-				"operation": "insert",
-				"parentName": "HeaderContainer",
-				"propertyName": "items",
-				"name": "HeaderCaptionContainer",
-				"values": {
-					"itemType": BPMSoft.ViewItemType.CONTAINER,
-					"wrapClass": ["header-name-container"],
-					"items": []
-				}
-			},
-			// Лэйбл заголовка.
-			{
-				"operation": "insert",
-				"parentName": "HeaderCaptionContainer",
-				"propertyName": "items",
-				"name": "HeaderCaption",
-				"values": {
-					"itemType": BPMSoft.ViewItemType.LABEL,
-					//"caption": {"bindTo": "Resources.Strings.EvsHeaderCaption"},
-					"caption": 'Контакты контрагента',
-				}
-			},
-            // Основной контейнер страницы
+            // Контейнер заголовка.
+            {
+                operation: "insert",
+                name: "HeaderContainer",
+                index: 0,
+                values: {
+                    itemType: BPMSoft.ViewItemType.CONTAINER,
+                    wrapClass: ["header", "modal-box-page-header-container"],
+                    items: [],
+                },
+            },
+            // Контейнер лейбла заголовка.
+            {
+                operation: "insert",
+                parentName: "HeaderContainer",
+                propertyName: "items",
+                name: "HeaderCaptionContainer",
+                values: {
+                    itemType: BPMSoft.ViewItemType.CONTAINER,
+                    wrapClass: ["header-name-container"],
+                    items: [],
+                },
+            },
+            // Лэйбл заголовка.
+            {
+                operation: "insert",
+                parentName: "HeaderCaptionContainer",
+                propertyName: "items",
+                name: "HeaderCaption",
+                values: {
+                    itemType: BPMSoft.ViewItemType.LABEL,
+                    caption: { bindTo: "Resources.Strings.EvsHeaderCaption" },
+                },
+            },
+            // Основной контейнер.
             {
                 operation: "insert",
                 name: "MainContainer",
@@ -122,7 +99,7 @@ define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
                     items: [],
                 },
             },
-            // --- ДЕТАЛЬ КОНТАКТОВ ---
+            // Деталь контактов контрагента.
             {
                 operation: "insert",
                 parentName: "MainContainer",
@@ -132,26 +109,27 @@ define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
                     itemType: BPMSoft.ViewItemType.DETAIL,
                 },
             },
-			// Кнопка закрытия модального окна.
-			{
-				"operation": "insert",
-				"name": "CloseButton",
-				"parentName": "MainContainer",
-				"propertyName": "items",
-				"values": {
-					"click": {
-						"bindTo": "onCloseButtonClick"
-					},
-					"itemType": BPMSoft.ViewItemType.BUTTON,
-					"style": BPMSoft.controls.ButtonEnums.style.ORANGE,
-					"markerValue": "CloseButton",
-					"caption": 'Закрыть',
-					//"caption": {"bindTo": "Resources.Strings.EvsCloseButtonCaption"},
-					"classes": {
-						"wrapperClass": ["close-btn"]
-					}
-				}
-			}
+            // Кнопка закрытия модального окна.
+            {
+                operation: "insert",
+                name: "CloseButton",
+                parentName: "MainContainer",
+                propertyName: "items",
+                values: {
+                    click: {
+                        bindTo: "onCloseButtonClick",
+                    },
+                    itemType: BPMSoft.ViewItemType.BUTTON,
+                    style: BPMSoft.controls.ButtonEnums.style.ORANGE,
+                    markerValue: "CloseButton",
+                    caption: {
+                        bindTo: "Resources.Strings.EvsCloseButtonCaption",
+                    },
+                    classes: {
+                        wrapperClass: ["close-btn"],
+                    },
+                },
+            },
         ],
     };
 });
