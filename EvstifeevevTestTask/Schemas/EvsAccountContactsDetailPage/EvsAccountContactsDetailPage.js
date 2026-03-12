@@ -21,13 +21,13 @@ define("EvsAccountContactsDetailPage", [], function () {
                 filter: {
                     masterColumn: "AccountId", // Поле на этой странице
                     detailColumn: "Account", // Поле в объекте Contact
-                },
-                dependencies: [
+                }
+                /*dependencies: [
                     {
                         columns: ["AccountId"],
                         methodName: "onMasterEntityChanged",
                     },
-                ],
+                ],*/
                 /*"schemaName": "EvsAccountContactsDetailV2",
 				"entitySchemaName": "Contact",
 				"filter": {
@@ -39,7 +39,7 @@ define("EvsAccountContactsDetailPage", [], function () {
         methods: {
             init: function (callback, scope) {
                 // Получаем параметры, переданные из модуля-загрузчика
-                const params = this.parameters;
+                const params = scope.parameters;
                 if (params && params.accountId) {
                     this.set("AccountId", params.accountId);
                 }

@@ -119,6 +119,8 @@ define("EvsAccountContactsModalModule", [
 
         // Передаем параметры из модального окна в нашу страницу
         init: function (callback, scope) {
+                    this.schemaParameters = this.schemaParameters || {};
+                    this.schemaParameters.accountId = this.parameters.accountId;
             this.callParent([
                 function () {
 					//this.initGetCardInfoSubscriptionSimple();
