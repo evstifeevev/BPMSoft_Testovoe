@@ -103,7 +103,6 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
             /**
              *
              * Добавляет стиль для строк реестра.
-             *
              * @param {BPMSoft.BaseViewModel} item Строка реестра.
              */
             decorateItem: function (item) {
@@ -142,6 +141,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
                     itemType: BPMSoft.ViewItemType.CONTAINER,
                     items: [],
                 },
+				index: 2
             },
             // Фильтр для пола.
             {

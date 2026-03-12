@@ -1,6 +1,5 @@
 define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"], function (ModalBox, consts) {
     return {
-        entitySchemaName: "",
         attributes: {
             /**
              * Идентификатор контрагента.
@@ -36,12 +35,7 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
                 if (params && params.accountId) {
                     this.set("AccountId", params.accountId);
                 }
-                this.callParent([
-                    function () {
-                        Ext.callback(callback, scope);
-                    },
-                    this,
-                ]);
+                this.callParent(arguments);
             },
 
             /**

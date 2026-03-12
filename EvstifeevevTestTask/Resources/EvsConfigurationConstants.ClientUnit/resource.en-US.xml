@@ -2,8 +2,8 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Константы конфигурации" />
-			<Item Name="Description" Value="Содержит константы конфигурации" />
+			<Item Name="Caption" Value="Configuration constants" />
+			<Item Name="Description" Value="Contains configuration constants" />
 			<Item Name="LocalizableStrings.EvsGenderFemaleDisplayValue.Value" Value="Female" />
 			<Item Name="LocalizableStrings.EvsGenderMaleDisplayValue.Value" Value="Male" />
 		</Items>

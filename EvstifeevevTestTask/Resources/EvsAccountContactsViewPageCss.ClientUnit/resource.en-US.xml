@@ -2,7 +2,8 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Styles for module of account contacts" />
+			<Item Name="Caption" Value="Styles of account contacts page for modal box" />
+			<Item Name="Description" Value="Contains styles of account contacts page for modal box" />
 		</Items>
 	</Group>
 </Resources>

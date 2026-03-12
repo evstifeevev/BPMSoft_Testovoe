@@ -2,7 +2,8 @@
 <Resources Culture="ru-RU">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Стили для модуля контактов контрагента" />
+			<Item Name="Caption" Value="Стили страницы контактов контрагента для модульного окна" />
+			<Item Name="Description" Value="Содержит стили страницы контактов контрагента для модульного окна" />
 		</Items>
 	</Group>
 </Resources>
