@@ -1,4 +1,4 @@
-define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
+define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"], function (ModalBox, consts) {
     return {
         entitySchemaName: "",
         attributes: {
@@ -21,7 +21,7 @@ define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
                 filter: {
                     masterColumn: "AccountId",
                     detailColumn: "Account",
-                },
+                }
             },
         },
         methods: {
