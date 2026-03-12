@@ -2,7 +2,7 @@
   "Descriptor": {
     "UId": "8ae44046-e6d6-4603-b5e0-53b498b3e2f6",
     "Name": "EvsContactActivityStatsService",
-    "ModifiedOnUtc": "\/Date(1773261987000)\/",
+    "ModifiedOnUtc": "\/Date(1773358140000)\/",
     "ManagerName": "SourceCodeSchemaManager",
     "Caption": "Сервис сбора статистики для активностей"
   }

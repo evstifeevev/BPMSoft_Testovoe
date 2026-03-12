@@ -2,6 +2,7 @@ namespace BPMSoft.Configuration
 {
     using System;
     using System.Threading;
+    using BPMSoft.Common;
     using BPMSoft.Core;
     using BPMSoft.Core.Entities;
     using BPMSoft.Core.Entities.Events;
@@ -21,7 +22,7 @@ namespace BPMSoft.Configuration
         /// <summary>
         /// Старое значение статуса активности.
         /// </summary>
-        private static Guid _oldStatusId = Guid.Empty;
+        private Guid _oldStatusId = Guid.Empty;
 
         /// <summary>
         /// Оработчик события "Сохранено".
@@ -78,16 +79,27 @@ namespace BPMSoft.Configuration
                 );
             }
 
-            var userName = userConnection.CurrentUser.ContactName ?? string.Empty;
+            string userName;
+            try
+            {
+                userName = userConnection.CurrentUser.ContactName ?? string.Empty;
+            }
+            catch (InvalidObjectStateException ex)
+            {
+                // ContactName не был загружен, пробуем загрузить из БД.
+                userName = GetUserContactName(userConnection, userConnection.CurrentUser.Id);
+            }
+
             if (string.IsNullOrEmpty(userName))
             {
                 _log.Warn(
                     $"Активность изменил безымянный пользователь (id: {userConnection.CurrentUser.Id})."
                 );
-				userName = "Безымянный пользователь";
+                userName = "Безымянный пользователь";
             }
 
-            var message = $"<div>{userName} изменил(а) статус активности на '{newStatusName}'.</div>";
+            var message =
+                $"<div>{userName} изменил(а) статус активности на '{newStatusName}'.</div>";
 
             CreateSocialMessageEntry(userConnection, entity.PrimaryColumnValue, message);
         }
@@ -115,6 +127,37 @@ namespace BPMSoft.Configuration
             catch (Exception ex)
             {
                 _log.Error($"Не удалось получить название состояния {statusId}: {ex}");
+            }
+
+            return string.Empty;
+        }
+
+        /// <summary>
+        /// Получает ФИО пользователя по его Id.
+        /// </summary>
+        /// <param name="userConnection">Контекст соединения.</param>
+        /// <param name="userId">Id пользователя.</param>
+        /// <returns>ФИО пользователя или пустую строку.</returns>
+        private string GetUserContactName(UserConnection userConnection, Guid userId)
+        {
+            if (userId.Equals(Guid.Empty))
+            {
+                return string.Empty;
+            }
+
+            // Ищем ФИО пользователя.
+            var esq = new EntitySchemaQuery(userConnection.EntitySchemaManager, "SysAdminUnit")
+            {
+                UseAdminRights = false,
+            };
+
+            var contactNameColumnName = esq.AddColumn("Contact.Name").Name;
+
+            var entity = esq.GetEntity(userConnection, userId);
+
+            if (entity != null)
+            {
+                return entity.GetTypedColumnValue<string>(contactNameColumnName);
             }
 
             return string.Empty;

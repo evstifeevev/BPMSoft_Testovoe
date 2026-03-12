@@ -19,6 +19,13 @@ namespace BPMSoft.Configuration.EvsContactActivityStatsService
     public class EvsContactActivityStatsService : BaseService
     {
         /// <summary>
+        /// Статистика по активности.
+        /// </summary>
+        /// <param name="Status">Статус активности.</param>
+        /// <param name="Number">Количество активностей с заданным статусом.</param>
+        public record ActivityStatsResponse(string Status, int Number);
+
+        /// <summary>
         /// Метод для возврата статистики по активностям контакта.
         /// </summary>
         /// <param name="contactId">Id контакта.</param>
@@ -27,13 +34,11 @@ namespace BPMSoft.Configuration.EvsContactActivityStatsService
         /// - Статус активности - Кол-во активностей с этим статусом.</returns>
         /// <exception cref="NullReferenceException"></exception>
         [OperationContract]
-        [WebInvoke(
-            Method = "GET",
-            RequestFormat = WebMessageFormat.Json,
-            BodyStyle = WebMessageBodyStyle.Bare,
+        [WebGet(
+            UriTemplate = "GetContactActivitiesCount?contactId={contactId}",
             ResponseFormat = WebMessageFormat.Json
         )]
-        public string GetContactActivitiesCount(Guid contactId)
+        public IEnumerable<ActivityStatsResponse> GetContactActivitiesCount(Guid contactId)
         {
             if (contactId == Guid.Empty)
             {
@@ -64,7 +69,8 @@ namespace BPMSoft.Configuration.EvsContactActivityStatsService
                 .GroupBy(entity => GetActivityStatusName(entity, statusNameColumn))
                 .ToDictionary(grouping => grouping.Key, grouping => grouping.Count());
 
-            return string.Join(";", stats.Select(pair => $"- {pair.Key} – {pair.Value}")) + ".";
+            // Преобразование в список объектов
+            return stats.Select(kvp => new ActivityStatsResponse(kvp.Key, kvp.Value));
         }
 
         /// <summary>
@@ -81,7 +87,7 @@ namespace BPMSoft.Configuration.EvsContactActivityStatsService
             ArgumentNullException.ThrowIfNull(entity);
             ArgumentNullException.ThrowIfNull(statusNameColumn);
 
-            return entity.GetTypedColumnValue<string>(statusNameColumn.Name) ?? "Без статуса";
+            return entity.GetTypedColumnValue<string>(statusNameColumn.Name);
         }
     }
 }

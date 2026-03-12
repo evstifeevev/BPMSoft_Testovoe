@@ -61,20 +61,14 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
             },
 
             /**
-             * Выполняет действия после отрисовки.
+             * Инициализация схемы.
              *
-             * @inheritdoc BPMSoft.BaseGridDetailV2#onRender
+             * @inheritdoc BPMSoft.BaseGridDetailV2#init
              * @override
              */
-            onRender: function () {
+            init: function () {
                 this.callParent(arguments);
-                this.on(
-                    "change:GenderFilterValue",
-                    function () {
-                        this.reloadGridData();
-                    },
-                    this,
-                );
+                this.on("change:GenderFilterValue", this.reloadGridData, this);
             },
 
             /**

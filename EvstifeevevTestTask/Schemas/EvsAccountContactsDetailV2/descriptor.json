@@ -2,7 +2,7 @@
   "Descriptor": {
     "UId": "fec84402-ed9f-4e3a-8c28-1ec91cf60e70",
     "Name": "EvsAccountContactsDetailV2",
-    "ModifiedOnUtc": "\/Date(1773353238000)\/",
+    "ModifiedOnUtc": "\/Date(1773357848000)\/",
     "Parent": {
       "UId": "01eb38ee-668a-42f0-999d-c2534f979089",
       "Name": "BaseGridDetailV2"

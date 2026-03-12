@@ -1,5 +1,6 @@
 define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
-    resources, ModalBox
+    resources,
+    ModalBox,
 ) {
     return {
         entitySchemaName: "Account",
@@ -19,18 +20,24 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
                         break;
                 }
             },
-			
+
             /**
              * Обработчик кнопки "Посмотреть контакты".
              */
             showAccountContacts: function () {
-                const accountId = this.getActiveRow().get("Id");
+                const activeRow = this.getActiveRow();
+                if (!activeRow) {
+                    this.showInformationDialog("Не выбрана запись контрагента");
+                    return;
+                }
+				
+                const accountId = activeRow.get("Id");
                 this.showContactsModalPage(accountId);
             },
-			
+
             /**
              * Показывает модуль модального окна для контактов контрагента.
-			 * @param {Guid} accountId Идентификатор контрагента.
+             * @param {Guid} accountId Идентификатор контрагента.
              */
             showContactsModalPage: function (accountId) {
                 // Сохранение sandbox для дальнейшего использования в callback функции выгрузки модуля.
@@ -68,7 +75,9 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
                 propertyName: "activeRowActions",
                 index: 0,
                 values: {
-                    caption: resources.localizableStrings.EvsLookupContactsButtonCaption,
+                    caption:
+                        resources.localizableStrings
+                            .EvsLookupContactsButtonCaption,
                     className: "BPMSoft.Button",
                     style: BPMSoft.controls.ButtonEnums.style.DEFAULT,
                     tag: "showAccountContactsButton",
