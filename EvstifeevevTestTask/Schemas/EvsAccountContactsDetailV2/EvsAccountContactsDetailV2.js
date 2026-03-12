@@ -1,4 +1,4 @@
-define("EvsAccountContactsDetailV2", [], function() {
+define("EvsAccountContactsDetailV2", ["BaseGridDetailV2", "css!EvsAccountContactsDetailCss"], function() {
 	return {
 		entitySchemaName: "Contact",
 		details: /**SCHEMA_DETAILS*/{}/**SCHEMA_DETAILS*/,

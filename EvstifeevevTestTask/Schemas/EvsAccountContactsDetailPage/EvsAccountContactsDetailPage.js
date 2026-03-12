@@ -1,4 +1,4 @@
-define("EvsAccountContactsDetailPage", [], function () {
+define("EvsAccountContactsDetailPage", ["ModalBox"], function (ModalBox) {
     return {
         // Не привязываем к конкретному объекту
         entitySchemaName: "",
@@ -72,8 +72,47 @@ define("EvsAccountContactsDetailPage", [], function () {
 				return defaultValues;*/
                 return [];
             },
+			/** Метод-обработчик нажатия на кнопку "Закрыть". */
+			onCloseButtonClick: function() {
+				ModalBox.close();
+			},
         },
         diff: [
+			// Контейнер заголовка.
+			{
+				"operation": "insert",
+				"name": "HeaderContainer",
+				"index": 0,
+				"values": {
+					"itemType": BPMSoft.ViewItemType.CONTAINER,
+					"wrapClass": ["header", "modal-box-page-header-container"],
+					"items": []
+				}
+			},
+			// Контейнер лейбла заголовка.
+			{
+				"operation": "insert",
+				"parentName": "HeaderContainer",
+				"propertyName": "items",
+				"name": "HeaderCaptionContainer",
+				"values": {
+					"itemType": BPMSoft.ViewItemType.CONTAINER,
+					"wrapClass": ["header-name-container"],
+					"items": []
+				}
+			},
+			// Лэйбл заголовка.
+			{
+				"operation": "insert",
+				"parentName": "HeaderCaptionContainer",
+				"propertyName": "items",
+				"name": "HeaderCaption",
+				"values": {
+					"itemType": BPMSoft.ViewItemType.LABEL,
+					//"caption": {"bindTo": "Resources.Strings.EvsHeaderCaption"},
+					"caption": 'Контакты контрагента',
+				}
+			},
             // Основной контейнер страницы
             {
                 operation: "insert",
@@ -93,6 +132,26 @@ define("EvsAccountContactsDetailPage", [], function () {
                     itemType: BPMSoft.ViewItemType.DETAIL,
                 },
             },
+			// Кнопка закрытия модального окна.
+			{
+				"operation": "insert",
+				"name": "CloseButton",
+				"parentName": "MainContainer",
+				"propertyName": "items",
+				"values": {
+					"click": {
+						"bindTo": "onCloseButtonClick"
+					},
+					"itemType": BPMSoft.ViewItemType.BUTTON,
+					"style": BPMSoft.controls.ButtonEnums.style.ORANGE,
+					"markerValue": "CloseButton",
+					"caption": 'Закрыть',
+					//"caption": {"bindTo": "Resources.Strings.EvsCloseButtonCaption"},
+					"classes": {
+						"wrapperClass": ["close-btn"]
+					}
+				}
+			}
         ],
     };
 });
