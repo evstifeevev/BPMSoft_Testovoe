@@ -25,6 +25,16 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
         details: /**SCHEMA_DETAILS*/ {} /**SCHEMA_DETAILS*/,
         methods: {
             /**
+             * Скрывает отображение кнопки создания записи (не работает на модалке).
+             *
+             * @inheritdoc BPMSoft.BaseGridDetailV2#getAddRecordButtonVisible
+             * @return {Boolean} Отображать ли кнопку создания записи.
+             */
+            getAddRecordButtonVisible: function () {
+                return false;
+            },
+
+            /**
              * Заполняет значения пола для фильтра.
              *
              * @param {*} filter Фильтр.
@@ -52,6 +62,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
 
             /**
              * Выполняет действия после отрисовки.
+             *
              * @inheritdoc BPMSoft.BaseGridDetailV2#onRender
              * @override
              */
@@ -68,6 +79,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
 
             /**
              * Возвращает групповой фильтр.
+             *
              * @inheritdoc BPMSoft.GridUtilitiesV2#prepareResponseCollectionItem
              * @overridden
              * @returns {BPMSoft.FilterGroup} Групповой фильтр.
@@ -91,6 +103,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
 
             /**
              * Подготавливает коллекцию строк реестра перед отправкой.
+             *
              * @inheritdoc BPMSoft.GridUtilitiesV2#prepareResponseCollectionItem
              * @overriden
              * @param {BPMSoft.BaseViewModel} item Строка реестра.
@@ -99,7 +112,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
                 this.callParent(arguments);
                 this.decorateItem(item);
             },
-			
+
             /**
              *
              * Добавляет стиль для строк реестра.
@@ -141,7 +154,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
                     itemType: BPMSoft.ViewItemType.CONTAINER,
                     items: [],
                 },
-				index: 2
+                index: 2,
             },
             // Фильтр для пола.
             {

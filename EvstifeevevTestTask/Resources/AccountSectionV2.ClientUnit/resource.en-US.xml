@@ -2,7 +2,6 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="Description" Value="Replaced Accounts section" />
 			<Item Name="LocalizableStrings.AccountsChangedMessage.Value" Value="Accounts modified: {0} out of {1}" />
 			<Item Name="LocalizableStrings.DuplicatesActionCaptionPattern.Value" Value="Show duplicate '{0}'" />
 			<Item Name="LocalizableStrings.EvsLookupContactsButtonCaption.Value" Value="Lookup contacts" />

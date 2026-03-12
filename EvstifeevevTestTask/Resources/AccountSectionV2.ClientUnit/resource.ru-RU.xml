@@ -2,7 +2,6 @@
 <Resources Culture="ru-RU">
 	<Group Type="String">
 		<Items>
-			<Item Name="Description" Value="Замещенный раздел контрагенты" />
 			<Item Name="LocalizableStrings.AccountsChangedMessage.Value" Value="Изменено контрагентов: {0} из {1}" />
 			<Item Name="LocalizableStrings.DuplicatesActionCaptionPattern.Value" Value="Перейти к дублям раздела '{0}'" />
 			<Item Name="LocalizableStrings.EvsLookupContactsButtonCaption.Value" Value="Посмотреть контакты" />

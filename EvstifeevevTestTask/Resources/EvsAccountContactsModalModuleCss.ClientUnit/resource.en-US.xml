@@ -2,7 +2,8 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Стили модального окна" />
+			<Item Name="Caption" Value="Modal page styles" />
+			<Item Name="Description" Value="Contains modal page styles" />
 		</Items>
 	</Group>
 </Resources>

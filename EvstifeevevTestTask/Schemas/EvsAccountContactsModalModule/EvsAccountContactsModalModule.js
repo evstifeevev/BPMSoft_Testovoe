@@ -1,7 +1,7 @@
 // Модуль модального окна, содержащий переопределенные свойства и методы для корректной работы модального окна.
 define("EvsAccountContactsModalModule", [
     "ModalBox",
-    "BaseSchemaModuleV2",
+    "css!EvsAccountContactsModalModuleCss",
 ], function (ModalBox) {
     Ext.define("BPMSoft.configuration.EvsAccountContactsModalModule", {
         extend: "BPMSoft.BaseSchemaModule",
