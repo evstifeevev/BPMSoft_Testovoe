@@ -1,6 +1,5 @@
 define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
-    resources,
-    ModalBox,
+    resources, ModalBox
 ) {
     return {
         entitySchemaName: "Account",
@@ -47,7 +46,10 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
                 this.loadModalPage(accountId);
             },
 			
-            // Метод инициализирующий загрузку модуля модального окна.
+            /**
+             * Метод инициализирующий загрузку модуля модального окна для контактов контрагента.
+			 * @param {Guid} accountId Идентификатор контрагента.
+             */
             loadModalPage: function (accountId) {
                 // Сохранение sandbox для дальнейшего использования в callback функции выгрузки модуля.
                 let sandbox = this.sandbox;
@@ -70,7 +72,7 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
                     id: moduleId,
                     renderTo: renderTo,
                     keepAlive: true,
-                    parameters: { accountId: accountId }, // Передаем accountId в модуль
+                    parameters: { accountId: accountId },
                 });
             },
         },
@@ -84,9 +86,7 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
                 propertyName: "activeRowActions",
                 index: 0,
                 values: {
-                    caption:
-                        resources.localizableStrings
-                            .LookupContactsButtonCaption,
+                    caption: resources.localizableStrings.EvsLookupContactsButtonCaption,
                     className: "BPMSoft.Button",
                     style: BPMSoft.controls.ButtonEnums.style.DEFAULT,
                     tag: "showAccountContactsButton",

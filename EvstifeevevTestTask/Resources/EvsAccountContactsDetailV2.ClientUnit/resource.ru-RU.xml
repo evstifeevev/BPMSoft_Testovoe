@@ -4,6 +4,7 @@
 		<Items>
 			<Item Name="Caption" Value="Схема детали: &quot;Контакты для модального окна&quot;" />
 			<Item Name="LocalizableStrings.Caption.Value" Value="Контакты для модального окна" />
+			<Item Name="LocalizableStrings.EvsGenderFilterCaption.Value" Value="Пол" />
 		</Items>
 	</Group>
 </Resources>

@@ -4,6 +4,8 @@
 		<Items>
 			<Item Name="Caption" Value="Константы конфигурации" />
 			<Item Name="Description" Value="Содержит константы конфигурации" />
+			<Item Name="LocalizableStrings.EvsGenderFemaleDisplayValue.Value" Value="Female" />
+			<Item Name="LocalizableStrings.EvsGenderMaleDisplayValue.Value" Value="Male" />
 		</Items>
 	</Group>
 </Resources>

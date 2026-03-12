@@ -26,6 +26,7 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
         },
         methods: {
             /**
+			 * Инициализация схемы.
              * @inheritdoc BPMSoft.BasePageV2#init
              * @override
              */

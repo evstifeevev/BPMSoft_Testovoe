@@ -1,9 +1,9 @@
 ﻿{
   "Descriptor": {
-    "UId": "d61e85dc-34f1-49c7-8c03-aded1fd72880",
+    "UId": "3a8b7c17-a7a9-4c8c-88c9-4506fd9be7dc",
     "Name": "EvsAccountContactsViewPageCss",
-    "ModifiedOnUtc": "\/Date(1773090274000)\/",
+    "ModifiedOnUtc": "\/Date(1773349754000)\/",
     "ManagerName": "ClientUnitSchemaManager",
-    "Caption": "EvsAccountContactsViewPageCss"
+    "Caption": "Стили для модуля контактов контрагента"
   }
 }

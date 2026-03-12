@@ -2,7 +2,7 @@
 <Resources Culture="ru-RU">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="EvsAccountContactsViewPageCss" />
+			<Item Name="Caption" Value="Стили для модуля контактов контрагента" />
 		</Items>
 	</Group>
 </Resources>

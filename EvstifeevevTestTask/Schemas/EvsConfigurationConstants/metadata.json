@@ -6,7 +6,22 @@
       "A2": "EvsConfigurationConstants",
       "A5": "ab0bb9ff-5f4d-4b03-b9f7-c6a92c3bef3a",
       "B1": [],
-      "B2": [],
+      "B2": [
+        {
+          "UId": "505b6d92-24a7-a308-3454-f887a6426437",
+          "A2": "EvsGenderFemaleDisplayValue",
+          "A3": "d288de79-967a-4b70-8bd9-c81e4f5693b3",
+          "A4": "d288de79-967a-4b70-8bd9-c81e4f5693b3",
+          "A5": "ab0bb9ff-5f4d-4b03-b9f7-c6a92c3bef3a"
+        },
+        {
+          "UId": "c34ae99f-1c93-33b2-3832-0e303b17b902",
+          "A2": "EvsGenderMaleDisplayValue",
+          "A3": "d288de79-967a-4b70-8bd9-c81e4f5693b3",
+          "A4": "d288de79-967a-4b70-8bd9-c81e4f5693b3",
+          "A5": "ab0bb9ff-5f4d-4b03-b9f7-c6a92c3bef3a"
+        }
+      ],
       "B3": [],
       "B6": "522b5590-9c4c-a230-ecbe-3428db08f88c",
       "B8": "1.6.0.190",
