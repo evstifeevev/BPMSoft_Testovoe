@@ -10,6 +10,16 @@ define("EvsAccountContactsDetailV2", [
     "IsActiveFilterApplied": {
         "dataValueType": BPMSoft.DataValueType.BOOLEAN,
         "value": false
+    },
+    "GenderFilterValue": {
+        "dataValueType": BPMSoft.DataValueType.LOOKUP,
+        "type": BPMSoft.ViewModelColumnType.VIRTUAL_COLUMN,
+        "value": null // Start with "Show All"
+    },
+    "GenderList": {
+        "dataValueType": BPMSoft.DataValueType.ENUM,
+        "type": BPMSoft.ViewModelColumnType.VIRTUAL_COLUMN,
+        "isCollection": true
     }
 		},
         details: /**SCHEMA_DETAILS*/ {} /**SCHEMA_DETAILS*/,
@@ -17,6 +27,27 @@ define("EvsAccountContactsDetailV2", [
             init: function () {
                 this.callParent(arguments);
             },
+			
+			
+    // 1. Populate the dropdown with Male/Female options
+    prepareGenderList: function(filter, list) {
+        if (!list) return;
+        var items = {
+            "male": { value: consts.Gender.MALE, displayValue: "Male" },
+            "female": { value: consts.Gender.FEMALE, displayValue: "Female" }
+        };
+        list.clear();
+        list.loadAll(items);
+    },
+
+    // 2. Watch for changes in the dropdown
+    onRender: function() {
+        this.callParent(arguments);
+        this.on("change:GenderFilterValue", function() {
+            this.reloadGridData();
+        }, this);
+    },
+			
     // Action called when button is clicked
     toggleActiveFilter: function() {
         var currentState = this.get("IsActiveFilterApplied");
@@ -29,6 +60,16 @@ define("EvsAccountContactsDetailV2", [
     // Override getFilters to apply the condition if the button is "pressed"
     getFilters: function() {
         var filters = this.callParent(arguments);
+        var gender = this.get("GenderFilterValue");
+
+        // If gender is selected, add the filter; otherwise, it shows all
+        if (gender && gender.value) {
+            filters.add("GenderFilter", BPMSoft.createColumnFilterWithParameter(
+                BPMSoft.ComparisonType.EQUAL,
+                "Gender", // Your actual schema column name
+                gender.value
+            ));
+        }
         
         if (this.get("IsActiveFilterApplied")) {
             filters.add("ActiveRecordsFilter", BPMSoft.createColumnFilterWithParameter(
@@ -93,6 +134,22 @@ define("EvsAccountContactsDetailV2", [
             "click": {"bindTo": "toggleActiveFilter"},
             "style": BPMSoft.controls.ButtonEnums.style.DEFAULT,
             "pressed": {"bindTo": "IsActiveFilterApplied"}
+        }
+    },
+    {
+        "operation": "insert",
+        "parentName": "QuickFilterContainer",
+        "propertyName": "items",
+        "name": "GenderFilter",
+        "values": {
+            "contentType": BPMSoft.ContentType.ENUM,
+            "caption": "Gender",
+            "controlConfig": {
+                "prepareList": {"bindTo": "prepareGenderList"},
+                "list": {"bindTo": "GenderList"},
+                "placeholder": "All Genders" // Acts as the "Off" option
+            },
+			"bindTo": "GenderFilterValue"
         }
     }
 		] /**SCHEMA_DIFF*/,
