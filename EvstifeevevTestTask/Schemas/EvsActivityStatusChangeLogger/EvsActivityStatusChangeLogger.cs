@@ -20,34 +20,17 @@ namespace BPMSoft.Configuration
         private static readonly ILog _log = LogManager.GetLogger("EvsActivityStatusChangeLogger");
 
         /// <summary>
-        /// Старое значение статуса активности.
-        /// </summary>
-        private Guid _oldStatusId = Guid.Empty;
-
-        /// <summary>
         /// Оработчик события "Сохранено".
         /// </summary>
         /// <param name="sender">Объект активности.</param>
         /// <param name="e">Аргументы события.</param>
-        public override void OnSaving(object sender, EntityBeforeEventArgs e)
-        {
-            var entity = (Entity)sender;
-            _oldStatusId = entity.GetTypedOldColumnValue<Guid>("StatusId");
-            base.OnSaving(sender, e);
-        }
-
-        /// <summary>
-        /// Оработчик события "Сохранено".
-        /// </summary>
-        /// <param name="sender">Объект активности.</param>
-        /// <param name="e">Аргументы события.</param>
-        public override void OnSaved(object sender, EntityAfterEventArgs e)
+        public override void OnUpdated(object sender, EntityAfterEventArgs e)
         {
             base.OnSaved(sender, e);
             var entity = (Entity)sender;
 
             var userConnection = entity.UserConnection;
-            ProcessStatusChange(entity, userConnection);
+            ProcessStatusChange(entity, e, userConnection);
         }
 
         /// <summary>
@@ -55,21 +38,21 @@ namespace BPMSoft.Configuration
         /// </summary>
         /// <param name="entity">Сущность активности.</param>
         /// <param name="userConnection">Контекст соединения.</param>
-        private void ProcessStatusChange(Entity entity, UserConnection userConnection)
+        private void ProcessStatusChange(
+            Entity entity,
+            EntityAfterEventArgs e,
+            UserConnection userConnection
+        )
         {
             if (entity.IsInInserting)
             {
                 return;
             }
 
-            var statusId = entity.GetTypedColumnValue<Guid>("StatusId");
-
-            if (_oldStatusId == Guid.Empty || _oldStatusId == statusId)
+            if (!e.ModifiedColumnValues.TryGetValue("StatusId", out Guid statusId))
             {
                 return;
             }
-
-            _oldStatusId = statusId;
 
             var newStatusName = GetStatusName(userConnection, statusId);
             if (string.IsNullOrEmpty(newStatusName))

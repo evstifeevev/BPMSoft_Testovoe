@@ -12,8 +12,8 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
              */
             onActiveRowAction: function (buttonTag, currentRowId) {
                 switch (buttonTag) {
-                    case "showAccountContactsButton":
-                        this.showAccountContacts(currentRowId);
+                    case "evsShowAccountContactsButton":
+                        this.evsShowAccountContacts(currentRowId);
                         break;
                     default:
                         this.callParent(arguments);
@@ -24,22 +24,22 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
             /**
              * Обработчик кнопки "Посмотреть контакты".
              */
-            showAccountContacts: function () {
+            evsShowAccountContacts: function () {
                 const activeRow = this.getActiveRow();
                 if (!activeRow) {
                     this.showInformationDialog("Не выбрана запись контрагента");
                     return;
                 }
-				
+
                 const accountId = activeRow.get("Id");
-                this.showContactsModalPage(accountId);
+                this.evsShowContactsModalPage(accountId);
             },
 
             /**
              * Показывает модуль модального окна для контактов контрагента.
              * @param {Guid} accountId Идентификатор контрагента.
              */
-            showContactsModalPage: function (accountId) {
+            evsShowContactsModalPage: function (accountId) {
                 // Сохранение sandbox для дальнейшего использования в callback функции выгрузки модуля.
                 let sandbox = this.sandbox;
                 // Конфигурация отображения модального окна.
@@ -61,7 +61,10 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
                     id: moduleId,
                     renderTo: renderTo,
                     keepAlive: false,
-                    parameters: { accountId: accountId },
+                    parameters: {
+                        schemaName: "EvsAccountContactsDetailPage",
+                        accountId: accountId,
+                    },
                 });
             },
         },
@@ -70,7 +73,7 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
             // Кнопка "Посмотреть контакты".
             {
                 operation: "insert",
-                name: "LookupContactsButton",
+                name: "EvsLookupContactsButton",
                 parentName: "DataGrid",
                 propertyName: "activeRowActions",
                 index: 0,
@@ -80,7 +83,7 @@ define("AccountSectionV2", ["AccountSectionV2Resources", "ModalBox"], function (
                             .EvsLookupContactsButtonCaption,
                     className: "BPMSoft.Button",
                     style: BPMSoft.controls.ButtonEnums.style.DEFAULT,
-                    tag: "showAccountContactsButton",
+                    tag: "evsShowAccountContactsButton",
                 },
             },
         ] /**SCHEMA_DIFF*/,

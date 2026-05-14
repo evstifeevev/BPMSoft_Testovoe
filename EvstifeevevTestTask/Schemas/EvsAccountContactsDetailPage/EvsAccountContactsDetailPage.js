@@ -1,4 +1,8 @@
-define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"], function (ModalBox, consts) {
+define("EvsAccountContactsDetailPage", [
+    "ModalBox",
+    "EvsConfigurationConstants",
+	"css!EvsAccountContactsViewPageCss"
+], function (ModalBox, consts) {
     return {
         attributes: {
             /**
@@ -20,12 +24,12 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
                 filter: {
                     masterColumn: "AccountId",
                     detailColumn: "Account",
-                }
+                },
             },
         },
         methods: {
             /**
-			 * Инициализация схемы.
+             * Инициализация схемы.
              * @inheritdoc BPMSoft.BasePageV2#init
              * @override
              */
@@ -45,8 +49,11 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
              * @override
              */
             getDefaultValues: BPMSoft.emptyFn,
-            /** Метод-обработчик нажатия на кнопку "Закрыть". */
-            onCloseButtonClick: function () {
+
+            /**
+             * Обработчик нажатия на кнопку "Закрыть".
+             */
+            onEvsCloseButtonClick: function () {
                 ModalBox.close();
             },
         },
@@ -70,7 +77,7 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
                 name: "HeaderCaptionContainer",
                 values: {
                     itemType: BPMSoft.ViewItemType.CONTAINER,
-                    wrapClass: ["header-name-container"],
+                    wrapClass: ["evs-header-name-container"],
                     items: [],
                 },
             },
@@ -83,6 +90,7 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
                 values: {
                     itemType: BPMSoft.ViewItemType.LABEL,
                     caption: { bindTo: "Resources.Strings.EvsHeaderCaption" },
+                    wrapClass: ["header-label"],
                 },
             },
             // Основной контейнер.
@@ -91,6 +99,7 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
                 name: "MainContainer",
                 values: {
                     itemType: BPMSoft.ViewItemType.CONTAINER,
+                    wrapClass: ["evs-main-container"],
                     items: [],
                 },
             },
@@ -107,23 +116,25 @@ define("EvsAccountContactsDetailPage", ["ModalBox", "EvsConfigurationConstants"]
             // Кнопка закрытия модального окна.
             {
                 operation: "insert",
-                name: "CloseButton",
+                name: "EvsCloseButton",
                 parentName: "MainContainer",
                 propertyName: "items",
                 values: {
                     click: {
-                        bindTo: "onCloseButtonClick",
+                        bindTo: "onEvsCloseButtonClick",
                     },
                     itemType: BPMSoft.ViewItemType.BUTTON,
                     style: BPMSoft.controls.ButtonEnums.style.ORANGE,
-                    markerValue: "CloseButton",
+                    markerValue: "EvsCloseButton",
                     caption: {
                         bindTo: "Resources.Strings.EvsCloseButtonCaption",
                     },
-                    classes: {
-                        wrapperClass: ["close-btn"],
-                    },
                 },
+            },
+            // Скрываем блок полей.
+            {
+                operation: "remove",
+                name: "CardContentWrapper",
             },
         ],
     };

@@ -2,8 +2,8 @@
   "Descriptor": {
     "UId": "743b31e6-437a-4bcf-a341-50fff25aff87",
     "Name": "EvsAccountContactsModalModule",
-    "ModifiedOnUtc": "\/Date(1773359477000)\/",
+    "ModifiedOnUtc": "\/Date(1773389740000)\/",
     "ManagerName": "ClientUnitSchemaManager",
-    "Caption": "Модуль модального окна"
+    "Caption": "Модуль модального окна контактов контрагента"
   }
 }

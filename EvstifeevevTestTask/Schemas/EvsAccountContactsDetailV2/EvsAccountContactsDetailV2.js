@@ -1,5 +1,5 @@
 define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
-    consts,
+    consts
 ) {
     return {
         entitySchemaName: "Contact",
@@ -41,7 +41,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
              * @param {*} list Коллекция значений.
              * @return {*}
              */
-            prepareGenderList: function (filter, list) {
+            evsPrepareGenderList: function (filter, list) {
                 if (!list) {
                     return;
                 }
@@ -88,8 +88,8 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
                         BPMSoft.createColumnFilterWithParameter(
                             BPMSoft.ComparisonType.EQUAL,
                             "Gender",
-                            gender.value,
-                        ),
+                            gender.value
+                        )
                     );
                 }
                 return filters;
@@ -104,7 +104,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
              */
             prepareResponseCollectionItem: function (item) {
                 this.callParent(arguments);
-                this.decorateItem(item);
+                this.evsDecorateItem(item);
             },
 
             /**
@@ -112,7 +112,7 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
              * Добавляет стиль для строк реестра.
              * @param {BPMSoft.BaseViewModel} item Строка реестра.
              */
-            decorateItem: function (item) {
+            evsDecorateItem: function (item) {
                 const gender = item.getLookupValue("Gender");
                 if (Ext.isEmpty(gender)) {
                     item.customStyle = null;
@@ -162,9 +162,8 @@ define("EvsAccountContactsDetailV2", ["EvsConfigurationConstants"], function (
                         bindTo: "Resources.Strings.EvsGenderFilterCaption",
                     },
                     controlConfig: {
-                        prepareList: { bindTo: "prepareGenderList" },
-                        list: { bindTo: "GenderList" },
-                        placeholder: "All Genders",
+                        prepareList: { bindTo: "evsPrepareGenderList" },
+                        list: { bindTo: "GenderList" }
                     },
                     bindTo: "GenderFilterValue",
                 },

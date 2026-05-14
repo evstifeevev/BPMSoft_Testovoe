@@ -2,7 +2,7 @@
 <Resources Culture="en-US">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Modal window module" />
+			<Item Name="Caption" Value="Modal window module for account contacts" />
 			<Item Name="Description" Value="Allows to render specific schema in modal box" />
 		</Items>
 	</Group>

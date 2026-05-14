@@ -1,8 +1,7 @@
-// Модуль модального окна, содержащий переопределенные свойства и методы для корректной работы модального окна.
-define("EvsAccountContactsModalModule", [
-    "ModalBox",
-    "css!EvsAccountContactsModalModuleCss",
-], function (ModalBox) {
+define("EvsAccountContactsModalModule", [], function () {
+    /**
+     * Модуль для отображения модального окна.
+     */
     Ext.define("BPMSoft.configuration.EvsAccountContactsModalModule", {
         extend: "BPMSoft.BaseSchemaModule",
         alternateClassName: "BPMSoft.EvsAccountContactsModalModule",
@@ -13,11 +12,19 @@ define("EvsAccountContactsModalModule", [
          */
         generateViewContainerId: false,
         /**
-         * Выполняется при инициализации названия схемы.
+         * Задаёт начальное значение названию схемы.
          * @inheritDoc BPMSoft.BaseSchemaModule#initSchemaName
          * @overridden
          */
         initSchemaName: function () {
+            if (
+                !Ext.isEmpty(this.parameters) &&
+                !Ext.isEmpty(this.parameters.schemaName) &&
+                typeof this.parameters.schemaName === "string"
+            ) {
+                this.schemaName = this.parameters.schemaName;
+                return;
+            }
             this.schemaName = "EvsAccountContactsDetailPage";
         },
         /**

@@ -2,7 +2,7 @@
 <Resources Culture="ru-RU">
 	<Group Type="String">
 		<Items>
-			<Item Name="Caption" Value="Модуль модального окна" />
+			<Item Name="Caption" Value="Модуль модального окна контактов контрагента" />
 			<Item Name="Description" Value="Позволяет рендерить определенную схему в модальном окне" />
 		</Items>
 	</Group>
